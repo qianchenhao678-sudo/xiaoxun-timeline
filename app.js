@@ -1235,13 +1235,13 @@
     if (els.musicMain) {
       if (MUSIC_MAIN_SRC) {
         musicState.mainEl = els.musicMain;
-        els.musicMain.preload = "auto";
+        // 封面阶段先不要连主曲一起下载，等用户点灯后再加载。
+        els.musicMain.preload = "none";
         els.musicMain.loop = MUSIC_MAIN_LOOP;
         els.musicMain.addEventListener("error", function () {
           musicState.failedMain = true;
           musicUpdateToggle();
         });
-        els.musicMain.src = MUSIC_MAIN_SRC;
       } else {
         musicState.failedMain = true;
       }
@@ -1250,19 +1250,33 @@
     if (els.musicFinale) {
       if (MUSIC_FINALE_SRC) {
         musicState.finaleEl = els.musicFinale;
-        els.musicFinale.preload = "auto";
+        // 终章曲只在进入终章时加载，避免手机一打开就吃掉十几 MB 流量。
+        els.musicFinale.preload = "none";
         els.musicFinale.loop = MUSIC_FINALE_LOOP;
         els.musicFinale.addEventListener("error", function () {
           musicState.failedFinale = true;
           musicUpdateToggle();
         });
-        els.musicFinale.src = MUSIC_FINALE_SRC;
       } else {
         musicState.failedFinale = true;
       }
     }
 
     musicUpdateToggle();
+  }
+
+  function musicLoadMain() {
+    var el = musicState.mainEl;
+    if (!el || !MUSIC_MAIN_SRC || el.getAttribute("src")) return;
+    el.preload = "auto";
+    el.src = MUSIC_MAIN_SRC;
+  }
+
+  function musicLoadFinale() {
+    var el = musicState.finaleEl;
+    if (!el || !MUSIC_FINALE_SRC || el.getAttribute("src")) return;
+    el.preload = "auto";
+    el.src = MUSIC_FINALE_SRC;
   }
 
   function musicEnsureContext() {
@@ -1345,6 +1359,7 @@
   function musicStartMain() {
     if (!MUSIC_ENABLED) return;
     musicPrepare();
+    musicLoadMain();
 
     if (musicState.started) {
       musicResumeContext();
@@ -1383,6 +1398,7 @@
   function musicStartFinale() {
     if (!MUSIC_ENABLED) return;
     musicPrepare();
+    musicLoadFinale();
     if (musicState.finaleStarted || !musicState.finaleEl || musicState.failedFinale) return;
 
     musicState.finaleStarted = true;
@@ -1944,7 +1960,8 @@
     if (index === LAST_INDEX && !state.lastNodeSeen) {
       state.lastNodeSeen = true;
       updateEnding();
-      window.setTimeout(primeFinalePhotos, 420);
+      // 不在这里一次性预载 39 张终章照片：打开最后一页时先保证正文顺畅，
+      // 终章真正开始时再由 preloadFinalePhotos 分批加载。
     }
 
     renderDetail(index);
@@ -4930,7 +4947,7 @@
     if (!("serviceWorker" in navigator)) return;
     if (!/^https?:$/.test(window.location.protocol)) return;
     window.addEventListener("load", function () {
-      navigator.serviceWorker.register("./sw.js?v=20261223a").catch(function () {
+      navigator.serviceWorker.register("./sw.js?v=20261230a").catch(function () {
         /* 离线缓存不是必需功能，失败也不影响页面。 */
       });
     });

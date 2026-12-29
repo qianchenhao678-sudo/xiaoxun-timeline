@@ -1,7 +1,7 @@
 ﻿/* 小迅的时光信 · 离线缓存 */
 "use strict";
 
-var CACHE_NAME = "xiaoxun-timeline-v54";
+var CACHE_NAME = "xiaoxun-timeline-v55";
 var CORE_ASSETS = [
   "./",
   "./index.html",
@@ -14,10 +14,6 @@ var CORE_ASSETS = [
   "./assets/icon-512.png",
   "./assets/apple-touch-icon.png",
   "./images/1227-1.jpg"
-];
-var AUDIO_ASSETS = [
-  "./audio/scott-buckley-amberlight.mp3",
-  "./audio/scott-buckley-inbound.mp3"
 ];
 
 function parseByteRange(rangeHeader, size) {
@@ -75,15 +71,9 @@ self.addEventListener("install", function (event) {
     caches
       .open(CACHE_NAME)
       .then(function (cache) {
-        return cache.addAll(CORE_ASSETS).then(function () {
-          return Promise.all(
-            AUDIO_ASSETS.map(function (url) {
-              return cache.add(url).catch(function () {
-                /* 没有这个音频文件也不阻断离线页面本身。 */
-              });
-            })
-          );
-        });
+        // 安装阶段只缓存页面必需的小文件；两首曲子不再预下载，
+        // 否则手机首次打开会在后台多吃掉约 12 MB 流量。
+        return cache.addAll(CORE_ASSETS);
       })
       .then(function () {
         return self.skipWaiting();
@@ -124,7 +114,7 @@ self.addEventListener("fetch", function (event) {
   }
   if (requestUrl.origin !== self.location.origin) return;
 
-  // 音频按整文件缓存；媒体元素带 Range 请求时，从缓存切出正确的 206 片段。
+  // 音频不预缓存；媒体元素带 Range 请求时直接透传，让浏览器边下边播。
   if (
     request.destination === "audio" ||
     requestUrl.pathname.indexOf("/audio/") !== -1
@@ -139,13 +129,17 @@ self.addEventListener("fetch", function (event) {
           return range ? byteRangeResponse(cached, range) : cached;
         }
 
-        var response = await fetch(request.url);
+        // 媒体元素带 Range 请求时直接透传，让浏览器边下边播；
+        // 不能先 fetch 整个文件再切 206，否则点灯后要等整首下载完才出声。
+        if (range) {
+          return fetch(request);
+        }
+
+        var response = await fetch(request);
         if (response && response.ok) {
           cache.put(new Request(request.url), response.clone()).catch(function () {});
         }
-        return range && response && response.ok
-          ? byteRangeResponse(response, range)
-          : response;
+        return response;
       })()
     );
     return;
