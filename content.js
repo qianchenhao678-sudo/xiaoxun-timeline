@@ -9,7 +9,7 @@
  *  kind       "letter"（信件节点）或 "memory"（普通记忆节点）
  *  title      标题；留空会自动显示「未完待续」
  *  summary    卡片上的一句话简介；留空会自动显示「这一页，先留白。」
- *  photos     照片路径数组，例如 ["images/0619-1.jpg", "images/0619-2.jpg"]
+ *  photos     照片路径数组，例如 ["images/0619-1.webp", "images/0619-2.webp"]
  *             照片文件放在 images/ 文件夹里。详情页会按数组顺序做成
  *             可滑动的大图，不放图注；只有一张时直接显示大图。
  *  photoAspect 可选：详情页相框宽高比；横图或横竖混排时可以用，留空用默认竖幅。
@@ -77,7 +77,7 @@ window.TIMELINE_CONTENT = {
       kind: "memory",
       title: "第一次送小迅花",
       summary: "咱们还去了钱塘江边，聊了好久好久。",
-      photos: ["images/0619-1.jpg", "images/0619-2.jpg"],
+      photos: ["images/0619-1.webp", "images/0619-2.webp"],
       paragraphs: [
         "这是我第一次给女生送花，开始还很生疏也不知道小迅会不会喜欢，好在小迅收到花之后开心，咱们后来去了江边聊了好多好多，我现在也比以前改变了好多，我想小迅是真的！",
         "我现在会直接来找小迅了哦，其实我也会有很强的占有欲，好希望可以一直一直都不分开！"
@@ -88,7 +88,7 @@ window.TIMELINE_CONTENT = {
       kind: "memory",
       title: "在一起的第一个月",
       summary: "第一次和小迅戴上了对戒。",
-      photos: ["images/0705-1.jpg"],
+      photos: ["images/0705-1.webp"],
       paragraphs: [
         "我还记得我在车上给小迅变了一个魔术嘿嘿，咱们那天去了宜家逛了家具城呢！",
         "畅想了一下以后家的布置！以后家的布置都听小迅哒！我好想和小迅有一个属于我们俩的家！"
@@ -99,7 +99,7 @@ window.TIMELINE_CONTENT = {
       kind: "memory",
       title: "小迅送我YOYO",
       summary: "算是定情信物吗，嘿嘿好喜欢好可爱！",
-      photos: ["images/0709-1.jpg", "images/0709-2.jpg"],
+      photos: ["images/0709-1.webp", "images/0709-2.webp"],
       paragraphs: [
         "小迅送我了一个YOYO，真的好开心！",
         "现在她还在我书桌上站着呢",
@@ -111,7 +111,7 @@ window.TIMELINE_CONTENT = {
       kind: "memory",
       title: "小迅送我的小黑",
       summary: "但是明天小迅就要回家了，长达一个暑假的异地恋开始了。",
-      photos: ["images/0712-1.jpg"],
+      photos: ["images/0712-1.webp"],
       paragraphs: [
         "小迅送了我小黑，这是小迅要回家前送我的，当时我好不舍，好害怕失去小迅，小黑和YOYO陪我度过了整个暑假，回家了我也都带着，原来当时我已经开始粘着小迅了，就已经好离不开你了。",
         "小迅回家之后开启了好漫长的暑假，这个暑假是我有史以来最最难熬的暑假，即将到来的寒假也是"
@@ -122,7 +122,7 @@ window.TIMELINE_CONTENT = {
       kind: "memory",
       title: "七夕节的手写信",
       summary: "8月19日，给小迅写的信。",
-      photos: ["images/0819-1.jpg", "images/0819-2.jpg"],
+      photos: ["images/0819-1.webp", "images/0819-2.webp"],
       paragraphs: [
         "我又给小迅写了一封手写信哦，写这么多次手写信小迅不许嫌烦哦！",
         "现在再看这封手写信我又能体会到当时我真的好想你，可惜见不了面......所以我更要珍惜现在还在一起的日子哦！我爱你！"
@@ -133,7 +133,7 @@ window.TIMELINE_CONTENT = {
       kind: "memory",
       title: "100天纪念日",
       summary: "第一次去海洋馆。",
-      photos: ["images/0912-1.jpg", "images/0912-2.jpg", "images/0912-3.jpg"],
+      photos: ["images/0912-1.webp", "images/0912-2.webp", "images/0912-3.webp"],
       // 这个节点有宽横图和近方图，用 1.6:1 的宽幅相框折中，三张都能看到牵手和对戒。
       photoAspect: 1.6,
       paragraphs: [
@@ -147,7 +147,7 @@ window.TIMELINE_CONTENT = {
       kind: "memory",
       title: "中秋节朋友圈官宣",
       summary: "在朋友圈官宣啦！",
-      photos: ["images/0925-1.jpg"],
+      photos: ["images/0925-1.webp"],
       paragraphs: [
         "适逢中秋佳节，挑一个好日子和好时辰在朋友圈官宣了哦！",
         "虽然文案一直被某些人拿出来说，但是其实我是开心的呢，因为这些朋友圈的内容都是关于我们俩的！",
@@ -160,7 +160,7 @@ window.TIMELINE_CONTENT = {
       title: "一起去了灵隐寺",
       summary: "证明咱们可不是孽缘，要在一起好久好久哦！",
       // 灵隐寺当天没有拍照，这里用同一天的两张合照。
-      photos: ["images/1011-1.jpg", "images/1011-2.jpg"],
+      photos: ["images/1011-1.webp", "images/1011-2.webp"],
       paragraphs: [
         "咱们先去的医院，之后一起去了灵隐寺哦！",
         "小迅真好陪我去医院，如果一个人去感觉真的好孤独，还好有小迅！",
@@ -175,13 +175,13 @@ window.TIMELINE_CONTENT = {
       summary: "10月22—24日，苏州！好期待明天咱们又一起出去玩耶！",
       // 行程是 10.22—10.24，节点按 10.22 记；竖图和横图混在一起，统一用方形相框。
       photos: [
-        "images/1022-1.jpg",
-        "images/1022-2.jpg",
-        "images/1022-3.jpg",
-        "images/1022-4.jpg",
-        "images/1022-5.jpg",
-        "images/1022-6.jpg",
-        "images/1022-7.jpg"
+        "images/1022-1.webp",
+        "images/1022-2.webp",
+        "images/1022-3.webp",
+        "images/1022-4.webp",
+        "images/1022-5.webp",
+        "images/1022-6.webp",
+        "images/1022-7.webp"
       ],
       photoAspect: 1,
       paragraphs: [
@@ -197,7 +197,7 @@ window.TIMELINE_CONTENT = {
       title: "第一次一起做志愿",
       summary: "咱们一起做志愿啦！",
       // 单张横图，按原图 4:3 的比例显示。
-      photos: ["images/1101-1.jpg"],
+      photos: ["images/1101-1.webp"],
       photoAspect: 1.333,
       paragraphs: [
         "这是咱们第一次一起做志愿，我在翻相册的时候找到的这张哦！",
@@ -211,7 +211,7 @@ window.TIMELINE_CONTENT = {
       title: "很有意义的礼物",
       summary: "一盒雪吻巧克力，还有第一次收到的一套护肤品！终于不用大宝啦，小迅真好！",
       // 单张横图，按原图 4:3 的比例显示。
-      photos: ["images/1114-1.jpg"],
+      photos: ["images/1114-1.webp"],
       photoAspect: 1.333,
       paragraphs: [
         "小迅送我了一盒雪吻巧克力！虽然最后一颗也偷偷送给小迅了，但是我还留着盒子呢！",
@@ -227,11 +227,11 @@ window.TIMELINE_CONTENT = {
       summary: "给小迅拍了几张，嘿嘿好可爱，不愧是我女朋友！",
       // 五张竖图，按原图 3:4 的比例显示。
       photos: [
-        "images/1128-1.jpg",
-        "images/1128-2.jpg",
-        "images/1128-3.jpg",
-        "images/1128-4.jpg",
-        "images/1128-5.jpg"
+        "images/1128-1.webp",
+        "images/1128-2.webp",
+        "images/1128-3.webp",
+        "images/1128-4.webp",
+        "images/1128-5.webp"
       ],
       photoAspect: 0.75,
       paragraphs: [
@@ -247,7 +247,7 @@ window.TIMELINE_CONTENT = {
       title: "200天纪念日",
       summary: "咱们来到200天纪念日哦！",
       // 单张竖图，按原图 3:4 的比例显示。
-      photos: ["images/1221-1.jpg"],
+      photos: ["images/1221-1.webp"],
       photoAspect: 0.75,
       paragraphs: [
         "咱们过了第二个100天喽！",
@@ -262,7 +262,7 @@ window.TIMELINE_CONTENT = {
       title: "去嘉里中心看圣诞树",
       summary: "这张小迅说我帅帅的嘿嘿！",
       // 单张竖图，按原图 3:4 的比例显示。
-      photos: ["images/1227-1.jpg"],
+      photos: ["images/1227-1.webp"],
       photoAspect: 0.75,
       paragraphs: [
         "咱们一起去嘉里中心看圣诞树，虽然这个圣诞树好像没有这么符合咱们的期待，但是也算弥补了圣诞节没看到圣诞树的小小遗憾哦！",
@@ -275,7 +275,7 @@ window.TIMELINE_CONTENT = {
       title: "第一次一起做菜",
       summary: "咱们在一起第一次一起做菜呢！",
       // 单张横图，按原图 4:3 的比例显示。
-      photos: ["images/1228-1.jpg"],
+      photos: ["images/1228-1.webp"],
       photoAspect: 1.333,
       paragraphs: [
         "这是最后一条了哦！",
@@ -287,12 +287,12 @@ window.TIMELINE_CONTENT = {
 
   // 这些照片只在终章里出现：终章胶片、照片拼心和转场都会用到。
   finalePhotos: [
-    "images/finale-1.jpg",
-    "images/finale-2.jpg",
-    "images/finale-3.jpg",
-    "images/finale-4.jpg",
-    "images/finale-5.jpg",
-    "images/finale-6.jpg",
-    "images/finale-7.jpg"
+    "images/finale-1.webp",
+    "images/finale-2.webp",
+    "images/finale-3.webp",
+    "images/finale-4.webp",
+    "images/finale-5.webp",
+    "images/finale-6.webp",
+    "images/finale-7.webp"
   ]
 };

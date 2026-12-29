@@ -1,7 +1,7 @@
 ﻿/* 小迅的时光信 · 离线缓存 */
 "use strict";
 
-var CACHE_NAME = "xiaoxun-timeline-v55";
+var CACHE_NAME = "xiaoxun-timeline-v56";
 var CORE_ASSETS = [
   "./",
   "./index.html",
@@ -13,7 +13,7 @@ var CORE_ASSETS = [
   "./assets/icon-192.png",
   "./assets/icon-512.png",
   "./assets/apple-touch-icon.png",
-  "./images/1227-1.jpg"
+  "./images/1227-1.webp?v=20261230b"
 ];
 
 function parseByteRange(rangeHeader, size) {

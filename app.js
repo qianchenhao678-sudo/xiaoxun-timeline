@@ -9,9 +9,18 @@
   var NODES = Array.isArray(DATA.nodes) ? DATA.nodes.filter(Boolean) : [];
   var RECIPIENT = String(DATA.recipient || "小迅").trim() || "小迅";
   var LAST_INDEX = NODES.length - 1;
+  var BUILD_VERSION = (function () {
+    var meta = document.querySelector('meta[name="x-build"]');
+    return meta ? String(meta.getAttribute("content") || "").trim() : "";
+  })();
+  function versionPhoto(path) {
+    var value = String(path || "").trim();
+    if (!value || !BUILD_VERSION || value.indexOf("images/") !== 0) return value;
+    return value + (value.indexOf("?") === -1 ? "?v=" : "&v=") + encodeURIComponent(BUILD_VERSION);
+  }
   var FINALE_PHOTOS = Array.isArray(DATA.finalePhotos)
     ? DATA.finalePhotos.map(function (photo) {
-        return String(photo || "").trim();
+        return versionPhoto(photo);
       }).filter(Boolean)
     : [];
   var MUSIC = DATA.music && typeof DATA.music === "object" ? DATA.music : {};
@@ -212,7 +221,7 @@
   function nodePhotos(node) {
     return Array.isArray(node.photos)
       ? node.photos.map(function (photo) {
-          return String(photo || "").trim();
+          return versionPhoto(photo);
         }).filter(Boolean)
       : [];
   }
@@ -4947,7 +4956,7 @@
     if (!("serviceWorker" in navigator)) return;
     if (!/^https?:$/.test(window.location.protocol)) return;
     window.addEventListener("load", function () {
-      navigator.serviceWorker.register("./sw.js?v=20261230a").catch(function () {
+      navigator.serviceWorker.register("./sw.js?v=20261230b").catch(function () {
         /* 离线缓存不是必需功能，失败也不影响页面。 */
       });
     });
