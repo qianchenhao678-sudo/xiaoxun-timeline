@@ -35,12 +35,12 @@ window.TIMELINE_CONTENT = {
   music: {
     fadeMs: 1500,
     main: {
-      src: "audio/scott-buckley-amberlight.mp3",
+      src: "audio/scott-buckley-amberlight.mp3?v=20261230c",
       volume: 0.6,
       loop: true
     },
     finale: {
-      src: "audio/scott-buckley-inbound.mp3",
+      src: "audio/scott-buckley-inbound.mp3?v=20261230c",
       volume: 0.9,
       loop: false,
       // Inbound 后半段逐步推向铜管齐奏的高潮；从 2:03 开始播，
