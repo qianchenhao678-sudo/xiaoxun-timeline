@@ -5961,8 +5961,8 @@ body.layout-horizontal .node-card {
   transform: translate(-50%, -50%) translate(calc(var(--x, 0px) * 1.35), calc(var(--y, 0px) * 1.35))
     rotate(calc(var(--r, 0deg) * 1.3)) scale(0.56);
   transition:
-    transform 0.74s var(--ease-out) var(--appear-delay, 0ms),
-    opacity 0.52s ease var(--appear-delay, 0ms);
+    transform 0.9s var(--ease-out) var(--appear-delay, 0ms),
+    opacity 0.65s ease var(--appear-delay, 0ms);
   will-change: transform, opacity;
 }
 
@@ -5975,8 +5975,8 @@ body.layout-horizontal .node-card {
   opacity: 0;
   transform: translate(-50%, -50%) translate(0px, 0px) rotate(0deg) scale(0.04);
   transition:
-    transform 0.94s cubic-bezier(0.56, 0.02, 0.28, 1) var(--collapse-delay, 0ms),
-    opacity 0.72s ease var(--collapse-delay, 0ms);
+    transform 1.25s cubic-bezier(0.56, 0.02, 0.28, 1) var(--collapse-delay, 0ms),
+    opacity 0.9s ease var(--collapse-delay, 0ms);
 }
 
 .finale-mosaic-tile img {
@@ -6907,5 +6907,17 @@ body:not(.layout-horizontal) .node-card {
     box-shadow:
       inset 10px 0 14px -12px rgba(64, 39, 23, 0.8),
       0 18px 28px rgba(0, 0, 0, 0.42);
+  }
+}
+
+/* 终端胶片：手机/触屏不画 39 张全屏模糊背景，只保留主照片和渐变底色。
+   这是手机上比电脑更容易掉帧的主要 GPU/内存开销之一。 */
+@media (max-width: 760px), (pointer: coarse) {
+  .finale-scene__backdrop,
+  .finale-scene__backdrop[style*="background-image"] {
+    background-image:
+      radial-gradient(ellipse 70% 60% at 50% 45%, var(--scene-tone-a, #3d3030), transparent 70%),
+      linear-gradient(145deg, var(--scene-tone-a, #3d3030), var(--scene-tone-b, #17121a)) !important;
+    filter: none;
   }
 }

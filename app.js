@@ -2512,22 +2512,18 @@
   }
 
   function preloadFinalePhotos(scenes, done) {
-    var urls = [];
-    var seen = {};
+    // 等照片真正下载并解码完成后再开始胶片，避免手机上“前一张没出来、
+    // 后面已经切走”。这里的图片元素就是终章里实际要展示的那一批。
+    var images = els.finaleSlides
+      ? $$(".finale-scene__img", els.finaleSlides)
+      : [];
 
-    scenes.forEach(function (scene) {
-      if (scene.photo && !seen[scene.photo]) {
-        seen[scene.photo] = true;
-        urls.push(scene.photo);
-      }
-    });
-
-    if (!urls.length) {
+    if (!images.length) {
       done();
       return;
     }
 
-    var remaining = urls.length;
+    var remaining = images.length;
     var finished = false;
 
     function finish() {
@@ -2536,16 +2532,32 @@
       done();
     }
 
-    urls.forEach(function (url) {
-      var image = new Image();
-      image.onload = image.onerror = function () {
-        remaining -= 1;
-        if (remaining <= 0) finish();
-      };
-      image.src = url;
+    function oneDone() {
+      remaining -= 1;
+      if (remaining <= 0) finish();
+    }
+
+    images.forEach(function (image) {
+      var counted = false;
+      function settle() {
+        if (counted) return;
+        counted = true;
+        oneDone();
+      }
+
+      if (typeof image.decode === "function") {
+        // decode() 会等图片加载并真正解码完成；失败也继续，避免一直卡住。
+        image.decode().then(settle, settle);
+      } else if (image.complete && image.naturalWidth) {
+        settle();
+      } else {
+        image.addEventListener("load", settle, { once: true });
+        image.addEventListener("error", settle, { once: true });
+      }
     });
 
-    window.setTimeout(finish, 2200);
+    // 网络实在太慢时不要把整段终章永远挂在等待上。
+    window.setTimeout(finish, 20000);
   }
 
   function scheduleFinaleStep(fn, delay) {
@@ -2616,7 +2628,8 @@
 
     state.finalePhase = "reel";
     finaleReelState.phase = "reel";
-    finaleReelState.sceneDuration = clamp(13000 / scenes.length, 280, 800);
+    // 总时长从原来的约 13 秒放慢到约 32 秒，让手机上每张照片都有足够停留。
+    finaleReelState.sceneDuration = clamp(32000 / scenes.length, 700, 1100);
 
     finaleShowScene(0);
     for (var i = 1; i < scenes.length; i += 1) {
@@ -2937,7 +2950,7 @@
 
     scheduleFinaleStep(function () {
       if (els.finaleMosaic) els.finaleMosaic.classList.add("is-imploding");
-    }, 1500);
+    }, 2300);
 
     if (!particleReady) {
       heartParticles.startAt = 0;
@@ -4954,7 +4967,7 @@
     if (!("serviceWorker" in navigator)) return;
     if (!/^https?:$/.test(window.location.protocol)) return;
     window.addEventListener("load", function () {
-      navigator.serviceWorker.register("./sw.js?v=20261230c").catch(function () {
+      navigator.serviceWorker.register("./sw.js?v=20261230d").catch(function () {
         /* 离线缓存不是必需功能，失败也不影响页面。 */
       });
     });
